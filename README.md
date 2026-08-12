@@ -32,7 +32,12 @@ Para trocar fotos, coloque as imagens em `public/images/menu/` e atualize o camp
 
 ## WhatsApp
 
-O número configurado é **+55 24 99991-4039**. Para alterar, edite [`src/lib/whatsapp.ts`](src/lib/whatsapp.ts).
+O número de destino não fica no código: defina `NEXT_PUBLIC_WHATSAPP_NUMBER`,
+`NEXT_PUBLIC_WHATSAPP_DISPLAY` e `NEXT_PUBLIC_VENUE_NAME` no ambiente do deploy.
+Veja [`.env.example`](.env.example).
+
+Sem essas variáveis o checkout monta um link `wa.me` sem destinatário e o pedido
+não chega a ninguém.
 
 ## Logo
 

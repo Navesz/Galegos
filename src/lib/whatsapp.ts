@@ -4,7 +4,11 @@ import { ORDER_TYPE_OPTIONS, PAYMENT_OPTIONS } from "@/types/customer";
 import { formatFullAddress } from "@/lib/customer-storage";
 import { formatPrice, getCartLineTotal } from "./menu";
 
-const WHATSAPP_NUMBER = "5524999914039";
+// The venue's WhatsApp number and trading name are deployment configuration.
+// Hardcoding them published a third party's contact details in a public repo.
+// Both must be set on the host or orders will not reach anyone: see .env.example.
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
+const VENUE_NAME = process.env.NEXT_PUBLIC_VENUE_NAME ?? "";
 
 function getOrderTypeLabel(orderType: CustomerInfo["orderType"]) {
   return (
@@ -65,10 +69,12 @@ export function buildWhatsAppUrl(items: CartItem[], customer: CustomerInfo) {
     ...paymentLine,
     ...notesLine,
     "",
-    "Pedido feito pelo cardápio Galegos.",
+    VENUE_NAME
+      ? `Pedido feito pelo cardápio ${VENUE_NAME}.`
+      : "Pedido feito pelo cardápio digital.",
   ].join("\n");
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-export const WHATSAPP_PHONE_DISPLAY = "+55 24 99991-4039";
+export const WHATSAPP_PHONE_DISPLAY = process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY ?? "";
