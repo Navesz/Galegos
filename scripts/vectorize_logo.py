@@ -11,7 +11,7 @@ import vtracer
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "ChatGPT Image Aug 1, 2026, 06_37_57 PM.png"
+SOURCE = ROOT / "assets" / "logo-fonte.png"
 OUTPUT_DIR = ROOT / "public" / "logo"
 
 CREAM_FILLS = {

@@ -17,6 +17,30 @@ npm run dev
 
 Acesse [http://localhost:3000](http://localhost:3000).
 
+## Estrutura
+
+```
+site-nextjs/
+├── assets/                 # Artes de origem (não vão para o build)
+├── public/
+│   ├── logo/               # SVGs/PNGs da marca (gerados)
+│   └── images/menu/        # Ícones e fotos das categorias
+├── scripts/                # vectorize_logo.py — gera os SVGs da logo
+└── src/
+    ├── app/                # Layout, página raiz, estilos globais
+    ├── components/
+    │   ├── brand/          # Logo
+    │   ├── cart/           # Item, adicionais, checkout
+    │   ├── home/           # Grade de categorias
+    │   ├── layout/         # Shell mobile, nav inferior, barra de categorias
+    │   ├── menu/           # Lista e linha de produto
+    │   ├── ui/             # shadcn/ui
+    │   └── views/          # Telas: home, cardápio, carrinho
+    ├── hooks/              # use-customer-info, use-scroll-direction
+    ├── lib/                # menu, carrinho, navegação, ViaCEP, WhatsApp
+    └── types/              # Tipos de menu e cliente
+```
+
 ## Como editar o cardápio
 
 Os produtos ficam em [`src/lib/menu.ts`](src/lib/menu.ts). Cada item tem:
@@ -45,6 +69,14 @@ SVGs da marca em `public/logo/`:
 | `logo-horizontal.svg` | Header do site |
 
 Componente React: [`src/components/brand/logo.tsx`](src/components/brand/logo.tsx) — props `variant="vertical" | "horizontal" | "icon"`.
+
+Os SVGs são **gerados**, não editados à mão. A arte de origem é [`assets/logo-fonte.png`](assets/logo-fonte.png); para regerar os vetores:
+
+```bash
+npm run logo
+```
+
+O script ([`scripts/vectorize_logo.py`](scripts/vectorize_logo.py)) remove o fundo creme, vetoriza com `vtracer` e escreve em `public/logo/`. Dependências Python em [`scripts/requirements.txt`](scripts/requirements.txt).
 
 ### Paleta de cores
 
