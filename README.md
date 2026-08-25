@@ -90,3 +90,11 @@ O script ([`scripts/vectorize_logo.py`](scripts/vectorize_logo.py)) remove o fun
 ## Deploy
 
 Recomendado: [Vercel](https://vercel.com/) — conecte o repositório GitHub e faça deploy automático.
+
+## Licença
+
+O código deste repositório está sob [Apache-2.0](LICENSE).
+
+A licença cobre **apenas o código**. A marca, o logotipo e os demais ativos de
+identidade visual são de terceiros e permanecem com todos os direitos
+reservados -- veja [NOTICE](NOTICE) antes de reutilizar.
